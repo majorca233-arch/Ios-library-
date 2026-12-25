@@ -15,6 +15,8 @@ public class Hook implements IXposedHookLoadPackage {
 
     @Override
     public void handleLoadPackage(XC_LoadPackage.LoadPackageParam p) {
+        android.util.Log.e("AppLibrary", "load " + p.packageName);
+        XposedBridge.log("AppLibrary: load " + p.packageName);
         if (!p.packageName.equals("com.sec.android.app.launcher")) return;
         XposedBridge.log("AppLibrary: loaded into launcher");
 
