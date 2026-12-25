@@ -59,6 +59,11 @@ class LibraryView extends LinearLayout {
         search.setPadding(dp(16), 0, dp(16), 0);
         addView(search, new LayoutParams(-1, dp(48)));
 
+        TextView x = text("✕ Закрыть", 14);
+        x.setPadding(0, dp(10), 0, 0);
+        x.setOnClickListener(v -> Hook.close(act));
+        addView(x, new LayoutParams(-1, -2));
+
         ScrollView scroll = new ScrollView(a);
         body = new LinearLayout(a);
         body.setOrientation(VERTICAL);
@@ -217,7 +222,7 @@ class LibraryView extends LinearLayout {
         v.setOnClickListener(c -> {
             prefs.edit().putInt(x.pkg, prefs.getInt(x.pkg, 0) + 1).apply();
             launcher.startMainActivity(x.info.getComponentName(), x.info.getUser(), null, null);
-            act.finish();
+            Hook.close(act);
         });
         return v;
     }
